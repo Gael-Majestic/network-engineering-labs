@@ -1,0 +1,38 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Test
+        run: pytest --cov=netlabs --cov-report=term-missing
+      - name: Smoke-test the CLI
+        run: |
+          netlabs subnet 192.168.10.77/26
+          netlabs vlsm 10.20.0.0/22 --need Staff=300 Students=200 Servers=50
+          netlabs distvec examples/line.json --fail B-C --split-horizon
+          netlabs sample sample.pcap
+          netlabs flows sample.pcap -o flows.csv
+          test "$(wc -l < flows.csv)" -eq 5
