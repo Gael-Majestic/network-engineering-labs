@@ -1,0 +1,7 @@
+{
+  "description": "A - B - C: the smallest topology that shows counting to infinity when B-C fails.",
+  "links": [
+    ["A", "B", 1],
+    ["B", "C", 1]
+  ]
+}
