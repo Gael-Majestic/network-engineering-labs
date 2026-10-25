@@ -18,9 +18,10 @@ standard library or against hand-worked textbook cases.
 | Flows | grouping packets into connections, and why the end of a flow matters | RFC 9293 | [03](docs/03-packets-and-flows.md) |
 | Routing | Dijkstra (OSPF's algorithm) and Bellman-Ford (RIP's), count to infinity, split horizon | RFC 2328, RFC 2453 | [04](docs/04-routing.md) |
 
-## Course: six lectures every network engineer needs
+## Course: eleven lectures every network engineer needs
 
-[`lectures/`](lectures/README.md) is a short course on the foundations of networking. Each lecture
+[`lectures/`](lectures/README.md) is a course on the foundations of networking (1-6) and the
+services and architectures organisations run on them (7-11). Each lecture
 explains the concepts and demonstrates them with runnable examples, many built on `netlabs`; every
 example asserts what its lecture claims and runs in CI.
 
@@ -32,6 +33,11 @@ example asserts what its lecture claims and runs in CI.
 | 4 | [TCP and UDP](lectures/04-tcp-and-udp/README.md) | connections in a capture; congestion control and window size |
 | 5 | [DNS](lectures/05-dns/README.md) | the wire format; a caching recursive resolver |
 | 6 | [Troubleshooting and security](lectures/06-troubleshooting-and-security/README.md) | traceroute and path MTU discovery; stateless vs stateful firewalls |
+| 7 | [DHCP](lectures/07-dhcp/README.md) | leases, exhaustion and relays; a DISCOVER byte by byte |
+| 8 | [Active Directory](lectures/08-active-directory/README.md) | LDAP searches and nested groups; a Kerberos logon |
+| 9 | [Group Policy](lectures/09-group-policy/README.md) | the resultant set of policy; refresh and replication timing |
+| 10 | [Software-defined networking](lectures/10-software-defined-networking/README.md) | an OpenFlow-style controller; VXLAN overlays |
+| 11 | [SD-WAN](lectures/11-sd-wan/README.md) | SLA-based path selection through a brownout; overlay topologies |
 
 ## Quick start
 
@@ -39,7 +45,7 @@ example asserts what its lecture claims and runs in CI.
 git clone https://github.com/Gael-Majestic/network-engineering-labs.git
 cd network-engineering-labs
 python -m pip install -e ".[dev]"
-python -m pytest            # 45 tests, including every lecture example
+python -m pytest            # 55 tests, including every lecture example
 mypy                        # strict type check of src/
 netlabs --help
 ```
@@ -143,7 +149,7 @@ src/netlabs/
   sample.py    synthetic sample capture
   cli.py       the `netlabs` command
 docs/          lab guides with exercises
-lectures/      the six-lecture course, with runnable examples
+lectures/      the eleven-lecture course, with runnable examples
 examples/      topologies used by the routing labs
 tests/         pytest suite (run in CI on Python 3.11-3.14)
 ```
