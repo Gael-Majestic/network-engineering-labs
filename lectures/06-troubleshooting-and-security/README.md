@@ -167,4 +167,5 @@ port), intrusion prevention and TLS inspection; **web application firewalls** fi
   <https://csrc.nist.gov/pubs/sp/800/207/final>
 - Wireshark User's Guide: <https://www.wireshark.org/docs/wsug_html_chunked/>
 
-[Course index](../README.md) · Previous: [Lecture 5](../05-dns/README.md)
+[Course index](../README.md) · Previous: [Lecture 5](../05-dns/README.md) ·
+Next: [Lecture 7 · DHCP](../07-dhcp/README.md)
