@@ -35,3 +35,7 @@ select = ["E", "F", "W", "I", "B", "UP", "SIM"]
 [tool.mypy]
 strict = true
 files = ["src"]
+
+[tool.ruff.lint.per-file-ignores]
+# Lecture examples print explanatory messages; the formatter keeps the code itself within the limit.
+"lectures/**" = ["E501"]
