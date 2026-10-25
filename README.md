@@ -18,13 +18,28 @@ standard library or against hand-worked textbook cases.
 | Flows | grouping packets into connections, and why the end of a flow matters | RFC 9293 | [03](docs/03-packets-and-flows.md) |
 | Routing | Dijkstra (OSPF's algorithm) and Bellman-Ford (RIP's), count to infinity, split horizon | RFC 2328, RFC 2453 | [04](docs/04-routing.md) |
 
+## Course: six lectures every network engineer needs
+
+[`lectures/`](lectures/README.md) is a short course on the foundations of networking. Each lecture
+explains the concepts and demonstrates them with runnable examples, many built on `netlabs`; every
+example asserts what its lecture claims and runs in CI.
+
+| # | Lecture | Examples |
+|---|---|---|
+| 1 | [How data moves: layers, Ethernet, ARP, switching](lectures/01-how-data-moves/README.md) | dissecting a frame; a learning switch with ARP |
+| 2 | [IP addressing: subnetting, NAT, IPv6](lectures/02-ip-addressing/README.md) | the on-link decision, VLSM, summaries; NAT and IPv6 addresses |
+| 3 | [Routing](lectures/03-routing/README.md) | longest prefix match; link state vs distance vector |
+| 4 | [TCP and UDP](lectures/04-tcp-and-udp/README.md) | connections in a capture; congestion control and window size |
+| 5 | [DNS](lectures/05-dns/README.md) | the wire format; a caching recursive resolver |
+| 6 | [Troubleshooting and security](lectures/06-troubleshooting-and-security/README.md) | traceroute and path MTU discovery; stateless vs stateful firewalls |
+
 ## Quick start
 
 ```bash
 git clone https://github.com/Gael-Majestic/network-engineering-labs.git
 cd network-engineering-labs
 python -m pip install -e ".[dev]"
-python -m pytest            # 32 tests
+python -m pytest            # 45 tests, including every lecture example
 mypy                        # strict type check of src/
 netlabs --help
 ```
@@ -128,6 +143,7 @@ src/netlabs/
   sample.py    synthetic sample capture
   cli.py       the `netlabs` command
 docs/          lab guides with exercises
+lectures/      the six-lecture course, with runnable examples
 examples/      topologies used by the routing labs
 tests/         pytest suite (run in CI on Python 3.11-3.14)
 ```
