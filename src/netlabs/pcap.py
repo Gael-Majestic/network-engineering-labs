@@ -178,7 +178,7 @@ def ipv4_checksum(header: bytes) -> int:
     """The Internet checksum (RFC 1071): one's-complement sum of 16-bit words."""
     if len(header) % 2:
         header += b"\x00"
-    total = sum(struct.unpack(f"!{len(header) // 2}H", header))
+    total: int = sum(struct.unpack(f"!{len(header) // 2}H", header))
     while total >> 16:
         total = (total & 0xFFFF) + (total >> 16)
     return ~total & 0xFFFF

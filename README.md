@@ -1,7 +1,7 @@
 # Network Engineering Labs
 
 [![CI](https://github.com/Gael-Majestic/network-engineering-labs/actions/workflows/ci.yml/badge.svg)](https://github.com/Gael-Majestic/network-engineering-labs/actions/workflows/ci.yml)
-![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
+![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13%20%7C%203.14-blue)
 ![Dependencies](https://img.shields.io/badge/runtime%20dependencies-none-brightgreen)
 
 Core networking mechanisms implemented from first principles in plain Python, with no
@@ -25,6 +25,7 @@ git clone https://github.com/Gael-Majestic/network-engineering-labs.git
 cd network-engineering-labs
 python -m pip install -e ".[dev]"
 python -m pytest            # 32 tests
+mypy                        # strict type check of src/
 netlabs --help
 ```
 
@@ -128,7 +129,7 @@ src/netlabs/
   cli.py       the `netlabs` command
 docs/          lab guides with exercises
 examples/      topologies used by the routing labs
-tests/         pytest suite (run in CI on Python 3.11-3.13)
+tests/         pytest suite (run in CI on Python 3.11-3.14)
 ```
 
 ## References
