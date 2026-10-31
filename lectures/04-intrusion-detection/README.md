@@ -539,7 +539,7 @@ The study's code is in a separate repository; its results will be reported in th
 - Denning, D. E. 1987. An intrusion-detection model. *IEEE Transactions on Software Engineering*,
   SE-13(2): 222–232. <https://doi.org/10.1109/TSE.1987.232894>
 - Roesch, M. 1999. Snort: lightweight intrusion detection for networks. *13th USENIX LISA Conference*.
-  <https://www.usenix.org/conference/lisa-99/snort-lightweight-intrusion-detection-networks>
+  <https://www.usenix.org/legacy/publications/library/proceedings/lisa99/roesch.html>
 - Paxson, V. 1999. Bro: a system for detecting network intruders in real-time. *Computer Networks*,
   31(23–24): 2435–2463. <https://doi.org/10.1016/S1389-1286(99)00112-7>
 - Ptacek, T. H. & Newsham, T. N. 1998. *Insertion, Evasion, and Denial of Service: Eluding Network
