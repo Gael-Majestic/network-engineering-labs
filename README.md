@@ -1,0 +1,72 @@
+# Network security: attacks, defences and intrusion detection
+
+A five-lecture course on network security, written while preparing a master's study on
+**differentially private synthetic network traffic for machine-learning intrusion detection**. It
+runs from the basic ideas (what we protect, against whom, with which tools) through the attacks and
+defences of real networks to its longest lecture, on **intrusion detection systems**: how they turn
+packets into alerts, how they are evaluated, why their datasets are hard to get and easy to get
+wrong, and where my research fits in.
+
+Each lecture explains the concepts and then demonstrates them with **runnable examples**. Every
+example asserts what its lecture claims, and CI runs all of them, so the outputs shown in the text
+are real.
+
+| # | Lecture | You will learn | Examples |
+|---|---|---|---|
+| 1 | [Security foundations](lectures/01-security-foundations/README.md) | CIA, threats and risk, Dolev-Yao and STRIDE, defence in depth, hash vs MAC vs signature, key exchange and TLS | hash, HMAC and replay; Diffie-Hellman and a man in the middle |
+<!-- syllabus -->
+
+The course builds on [`network-engineering-labs`](https://github.com/Gael-Majestic/network-engineering-labs)
+(layers, IP, TCP and UDP, DNS, firewalls), and leads into two companion repositories:
+[`ml-for-intrusion-detection`](https://github.com/Gael-Majestic/ml-for-intrusion-detection), on the
+classifiers an IDS learns, and
+[`differential-privacy-study`](https://github.com/Gael-Majestic/differential-privacy-study), on the
+privacy guarantee that lets organisations share the data those classifiers need.
+
+## How to follow the course
+
+```bash
+git clone https://github.com/Gael-Majestic/network-security-course.git
+cd network-security-course
+python -m pip install -e ".[dev]"
+
+# run any example
+python lectures/01-security-foundations/examples/integrity_and_hmac.py
+
+# run them all (each one checks its own claims)
+python -m pytest -v
+```
+
+For each lecture: read the text, run the examples, then try the exercises, predicting the result
+before you run the code.
+
+Prerequisites: basic Python, and networking at the level of TCP/IP layers, ports and the TCP
+handshake.
+
+## Layout
+
+```text
+lectures/NN-topic/README.md     the lecture text
+lectures/NN-topic/examples/     runnable examples that assert their claims
+src/netsec/packets.py           a minimal packet model and traffic generators (benign, SYN flood,
+                                UDP flood, DNS reflection)
+src/netsec/flows.py             a flow meter: packets to bidirectional flows with CICFlowMeter-style
+                                features, with three closing rules and de-duplication
+tests/                          unit tests for the flow meter, and a runner for every example
+```
+
+## A note on safety
+
+The attack code here generates *descriptions* of packets in memory, to study their shape and to
+test detectors. It sends nothing. Never run attack tools against networks you do not own or do not
+have written permission to test; in South Africa that is an offence under the Cybercrimes Act 19 of
+2020.
+
+## How this was built
+
+Written with the help of Claude Code (Anthropic's AI coding assistant). I reviewed the text and the
+code, ran the tests and the examples, and can explain each design choice.
+
+## Licence
+
+[MIT](LICENSE) © 2026 Kalala Gaël Kapia
