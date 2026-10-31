@@ -14,6 +14,7 @@ are real.
 | # | Lecture | You will learn | Examples |
 |---|---|---|---|
 | 1 | [Security foundations](lectures/01-security-foundations/README.md) | CIA, threats and risk, Dolev-Yao and STRIDE, defence in depth, hash vs MAC vs signature, key exchange and TLS | hash, HMAC and replay; Diffie-Hellman and a man in the middle |
+| 2 | [Network attacks](lectures/02-network-attacks/README.md) | kill chain and ATT&CK, port scans, ARP/IP/DNS spoofing, DoS families, SYN flood, UDP flood, reflection and amplification, attacks as flows | a SYN flood against a backlog, and SYN cookies; DNS amplification, the victim's flows and BCP 38 |
 <!-- syllabus -->
 
 The course builds on [`network-engineering-labs`](https://github.com/Gael-Majestic/network-engineering-labs)
