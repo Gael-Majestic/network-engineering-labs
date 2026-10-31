@@ -39,6 +39,21 @@ example asserts what its lecture claims and runs in CI.
 | 10 | [Software-defined networking](lectures/10-software-defined-networking/README.md) | an OpenFlow-style controller; VXLAN overlays |
 | 11 | [SD-WAN](lectures/11-sd-wan/README.md) | SLA-based path selection through a brownout; overlay topologies |
 
+## Course: network security and intrusion detection
+
+[`network-security/`](network-security/README.md) continues the networking course with five lectures
+on security, written for my master's study on differentially private synthetic traffic for
+machine-learning intrusion detection. It is a self-contained package (`netsec`: a packet model,
+traffic generators and a flow meter) with its own tests and CI job.
+
+| # | Lecture | Examples |
+|---|---|---|
+| 1 | [Security foundations](network-security/lectures/01-security-foundations/README.md) | hash, HMAC and replay; Diffie-Hellman and a man in the middle |
+| 2 | [Network attacks](network-security/lectures/02-network-attacks/README.md) | a SYN flood and SYN cookies; DNS amplification and BCP 38 |
+| 3 | [Network defences](network-security/lectures/03-network-defences/README.md) | rate limiting against spoofed floods; lateral movement and segmentation |
+| 4 | [Intrusion detection systems](network-security/lectures/04-intrusion-detection/README.md) (the longest, with how my research fits) | signatures and evasion; three flow meters; CUSUM; an ML detector on two days; base rates; insertion |
+| 5 | [Monitoring, response and sharing data](network-security/lectures/05-monitoring-and-sharing-data/README.md) | alert correlation; why anonymised traces leak |
+
 ## Quick start
 
 ```bash
@@ -150,6 +165,7 @@ src/netlabs/
   cli.py       the `netlabs` command
 docs/          lab guides with exercises
 lectures/      the eleven-lecture course, with runnable examples
+network-security/  the five-lecture security course (package netsec, own tests)
 examples/      topologies used by the routing labs
 tests/         pytest suite (run in CI on Python 3.11-3.14)
 ```

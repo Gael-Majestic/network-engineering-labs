@@ -183,7 +183,7 @@ including the study this course supports, works on flow features rather than on 
 1. A web shop stores card numbers encrypted with AES, and the key is in a configuration file on the
    same server. Which CIA property does the encryption protect, against which attacker, and against
    which attacker does it fail?
-2. Apply STRIDE to a DHCP server on an office LAN (DHCP is lecture 7 of `network-engineering-labs`).
+2. Apply STRIDE to a DHCP server on an office LAN (DHCP is [lecture 7](../../../lectures/07-dhcp/README.md) of the networking course).
    Give one threat per letter, or argue that a letter does not apply.
 3. In `integrity_and_hmac.py`, the sequence number is checked *after* the MAC. What could an
    attacker do if the check came first and the receiver stored the number before verifying the tag?

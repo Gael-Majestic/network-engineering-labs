@@ -268,8 +268,8 @@ flowchart LR
 ```
 
 The classifiers used for flows (logistic regression, decision trees, random forests, gradient-boosted
-trees, neural networks) are the subject of the companion repository
-[`ml-for-intrusion-detection`](https://github.com/Gael-Majestic/ml-for-intrusion-detection). On
+trees, neural networks) are the subject of the companion course
+[`ml-for-ids`](https://github.com/Gael-Majestic/differential-privacy-study/tree/main/ml-for-ids). On
 tabular data like flow records, tree ensembles are usually the strongest.
 
 ### The datasets

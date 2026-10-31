@@ -44,3 +44,30 @@ jobs:
           netlabs sample sample.pcap
           netlabs flows sample.pcap -o flows.csv
           test "$(wc -l < flows.csv)" -eq 5
+
+  network-security:
+    # The network security course in network-security/ is its own package (netsec).
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.11", "3.12", "3.13", "3.14"]
+    defaults:
+      run:
+        working-directory: network-security
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install
+        run: python -m pip install -e ".[dev]"
+      - name: Lint
+        run: |
+          ruff check .
+          ruff format --check .
+      - name: Type-check (mypy --strict)
+        run: mypy
+      - name: Test (every lecture example checks its own claims)
+        run: pytest

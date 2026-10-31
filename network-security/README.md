@@ -20,18 +20,17 @@ are real.
 | 5 | [Monitoring, response and sharing data](lectures/05-monitoring-and-sharing-data/README.md) | log sources and log integrity, SIEM and SOC, incident response (SP 800-61r3), threat intelligence and the Pyramid of Pain, anonymisation and its attacks, differential privacy and the unit of privacy | correlating 506 alerts into incidents; hashing, prefix preservation and an injection attack on an anonymised trace |
 <!-- syllabus -->
 
-The course builds on [`network-engineering-labs`](https://github.com/Gael-Majestic/network-engineering-labs)
-(layers, IP, TCP and UDP, DNS, firewalls), and leads into two companion repositories:
-[`ml-for-intrusion-detection`](https://github.com/Gael-Majestic/ml-for-intrusion-detection), on the
-classifiers an IDS learns, and
-[`differential-privacy-study`](https://github.com/Gael-Majestic/differential-privacy-study), on the
+The course is the security part of this repository and builds on its networking course in
+[`lectures/`](../lectures/README.md) (layers, IP, TCP and UDP, DNS, firewalls). It leads into two
+companions in [`differential-privacy-study`](https://github.com/Gael-Majestic/differential-privacy-study):
+the course [`ml-for-ids/`](https://github.com/Gael-Majestic/differential-privacy-study/tree/main/ml-for-ids), on the classifiers an IDS learns, and the DP study notes, on the
 privacy guarantee that lets organisations share the data those classifiers need.
 
 ## How to follow the course
 
 ```bash
-git clone https://github.com/Gael-Majestic/network-security-course.git
-cd network-security-course
+git clone https://github.com/Gael-Majestic/network-engineering-labs.git
+cd network-engineering-labs/network-security
 python -m pip install -e ".[dev]"
 
 # run any example

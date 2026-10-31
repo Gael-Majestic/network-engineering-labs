@@ -25,7 +25,7 @@ By the end of this lecture you can:
 
 ## 2. Firewalls
 
-`network-engineering-labs` lecture 6 builds a stateless and a stateful packet filter; here is how the
+[Lecture 6](../../../lectures/06-troubleshooting-and-security/README.md) of the networking course builds a stateless and a stateful packet filter; here is how the
 families compare:
 
 | Type | Decides on | Strength | Weakness |

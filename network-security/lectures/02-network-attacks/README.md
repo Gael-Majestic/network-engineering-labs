@@ -35,7 +35,7 @@ real examples and detection advice. This lecture touches four tactics:
 
 Before attacking a service, an attacker finds it. A **SYN scan** (the default of `nmap` when run with
 privileges) sends a SYN to each port and reads the answer, using the TCP rules from
-`network-engineering-labs` lecture 4:
+[lecture 4](../../../lectures/04-tcp-and-udp/README.md) of the networking course:
 
 | Answer | Meaning |
 |---|---|
