@@ -1,0 +1,39 @@
+[build-system]
+requires = ["setuptools>=69"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netsec"
+version = "1.0.0"
+description = "Network security course: attacks, defences and intrusion detection, with runnable examples"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "Kalala Gaël Kapia" }]
+# numpy and scikit-learn are used by the machine-learning detector of lecture 4
+dependencies = ["numpy>=1.26", "scikit-learn>=1.5"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "ruff==0.17.2", "mypy==2.4.0"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 120
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM"]
+
+[tool.ruff.lint.per-file-ignores]
+# Lecture examples print explanatory messages; the formatter keeps the code itself within the limit.
+"lectures/**" = ["E501"]
+
+[tool.mypy]
+strict = true
+files = ["src"]
