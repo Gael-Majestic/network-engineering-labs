@@ -16,6 +16,7 @@ are real.
 | 1 | [Security foundations](lectures/01-security-foundations/README.md) | CIA, threats and risk, Dolev-Yao and STRIDE, defence in depth, hash vs MAC vs signature, key exchange and TLS | hash, HMAC and replay; Diffie-Hellman and a man in the middle |
 | 2 | [Network attacks](lectures/02-network-attacks/README.md) | kill chain and ATT&CK, port scans, ARP/IP/DNS spoofing, DoS families, SYN flood, UDP flood, reflection and amplification, attacks as flows | a SYN flood against a backlog, and SYN cookies; DNS amplification, the victim's flows and BCP 38 |
 | 3 | [Network defences](lectures/03-network-defences/README.md) | default deny and chokepoints, firewall types and the DMZ, segmentation and zero trust, TLS/IPsec/WireGuard, switch/routing/DNS hardening, DDoS mitigation | token-bucket rate limiting against direct and spoofed floods; lateral movement in a flat and a segmented network |
+| 4 | [Intrusion detection systems](lectures/04-intrusion-detection/README.md) | IDS vs IPS and sensor placement, signature/anomaly/protocol analysis, Suricata rules, NetFlow/IPFIX/CICFlowMeter, CUSUM, ML-based IDS and its datasets, pitfalls, base-rate fallacy, evasion, the data problem, **how my research fits** | a signature engine with an evasion and a false positive; one connection under three flow meters; CUSUM against a low-rate SYN flood; a flow classifier on two capture days; the base-rate fallacy; insertion with a short TTL |
 <!-- syllabus -->
 
 The course builds on [`network-engineering-labs`](https://github.com/Gael-Majestic/network-engineering-labs)

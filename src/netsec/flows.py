@@ -20,6 +20,7 @@ The feature names follow the CIC-DDoS2019 columns; definitions are in the lectur
 
 from __future__ import annotations
 
+import math
 import statistics
 from collections.abc import Iterable
 from dataclasses import dataclass, field, replace
@@ -131,13 +132,22 @@ def features(flow: Flow) -> dict[str, float]:
         "Total Length of Bwd Packets": sum(bwd),
         "Fwd Packet Length Max": max(fwd, default=0),
         "Fwd Packet Length Mean": statistics.fmean(fwd) if fwd else 0.0,
-        "Fwd Packet Length Std": statistics.stdev(fwd) if len(fwd) > 1 else 0.0,
+        "Fwd Packet Length Std": _sample_std(fwd),
         "Bwd Packet Length Max": max(bwd, default=0),
         "Bwd Packet Length Mean": statistics.fmean(bwd) if bwd else 0.0,
         "Flow Bytes/s": total / duration_s if duration_s > 0 else float("inf"),
         "Flow Packets/s": len(times) / duration_s if duration_s > 0 else float("inf"),
         "Flow IAT Mean": statistics.fmean(gaps) if gaps else 0.0,
-        "Flow IAT Std": statistics.stdev(gaps) if len(gaps) > 1 else 0.0,
+        "Flow IAT Std": _sample_std(gaps),
         "Init_Win_bytes_forward": first_window(True),
         "Init_Win_bytes_backward": first_window(False),
     }
+
+
+def _sample_std(values: list[int] | list[float]) -> float:
+    """Sample standard deviation (n - 1), 0 for fewer than two values. Floating point, unlike
+    statistics.stdev, which computes exactly with fractions and is far too slow for floods."""
+    if len(values) < 2:
+        return 0.0
+    mean = statistics.fmean(values)
+    return math.sqrt(sum((v - mean) ** 2 for v in values) / (len(values) - 1))
